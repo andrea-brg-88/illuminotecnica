@@ -1,5 +1,5 @@
 /* Cache offline: l'app funziona senza rete dopo la prima apertura.
-   La cache è in comune con le altre app dello stesso indirizzo (Preventivi): questa legge, scrive e cancella solo la propria. */
+   Le cache sono in comune con le altre app sullo stesso dominio: questa legge, scrive e cancella solo la propria. */
 const MIA = 'illuminotecnica-', CACHE = MIA + 'v1.0.0';
 const FILES = ['./', 'index.html', 'styles.css', 'motore.js', 'schede.js', 'app.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-512-maskable.png', 'icons/apple-touch-icon.png'];

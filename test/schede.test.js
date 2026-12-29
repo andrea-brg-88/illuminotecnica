@@ -1,5 +1,5 @@
 /* Prove delle schede: esempi del trattato, andata e ritorno, valori a caso.
-   Si lancia con: node illuminotecnica/test/schede.test.js */
+   Si lancia con: node test/schede.test.js */
 'use strict';
 const path = require('path');
 const M = require(path.join(__dirname, '..', 'motore.js'));

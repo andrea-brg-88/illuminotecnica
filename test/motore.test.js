@@ -1,5 +1,5 @@
 /* Verifica del motore sulle tabelle del trattato, capitolo per capitolo.
-   Uso: node illuminotecnica/test/motore.test.js */
+   Uso: node test/motore.test.js */
 const M = require('../motore.js');
 let ok = 0, ko = 0;
 const vicino = (nome, app, atteso, scarto) => { if (Math.abs(app - atteso) <= scarto) ok++; else { ko++; console.log('DIVERSO', nome, '| app', app, '| atteso', atteso); } };

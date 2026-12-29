@@ -499,10 +499,9 @@ ${Z.CAPITOLI.map((t, i) => `<h2 style="font-size:15px;margin:22px 0 0">${i + 1}.
   if (!ANTEPRIMA) {
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
     if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-      // Quando arriva una nuova versione la pagina si ricarica una volta da sola. La prima installazione non conta,
-      // nemmeno se la pagina era già servita dall'app Preventivi, che sta nella cartella sopra.
-      const mio = navigator.serviceWorker.controller, nostro = mio && mio.scriptURL === new URL('sw.js', location.href).href; let fatto = false;
-      navigator.serviceWorker.addEventListener('controllerchange', () => { if (nostro && !fatto) { fatto = true; location.reload(); } });
+      // Quando arriva una nuova versione la pagina si ricarica una volta da sola. La prima installazione non conta.
+      const giaAttiva = !!navigator.serviceWorker.controller; let fatto = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => { if (giaAttiva && !fatto) { fatto = true; location.reload(); } });
       navigator.serviceWorker.register('sw.js').then(r => {
         r.update().catch(() => {});
         // Su iPhone l'app installata spesso riprende da dov'era: controllo gli aggiornamenti ogni volta che torna in primo piano.
